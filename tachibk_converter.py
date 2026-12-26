@@ -29,16 +29,20 @@ FORKS = {
   'komikku': 'komikku-app/komikku',
 }
 
-PROTONUMBER_RE = r'(?:^\s*(?!\/\/\s*)@ProtoNumber\((?P<number>\d+)\)\s*|data class \w+\(|^)va[rl]\s+(?P<name>\w+):\s+(?:(?:(?:List|Set)<(?P<list>\w+)>)|(?P<type>\w+))(?P<optional>\?|(:?\s+=))?'  # noqa: E501
+PROTONUMBER_RE = r'(?:^\s*(?!\/\/\s*)@ProtoNumber\((?P<number>\d+)\)\s*|data class \w+\(|^)va[rl]\s+(?P<name>\w+):\s+(?:(?:(?:List|Set)<(?P<list>\w+)>)|(?P<type>\w+(?:<\w+, ?\w+>)?))(?P<optional>\?|(:?\s+=))?'  # noqa: E501
 CLASS_RE = r'^(?:data )?class (?P<name>\w+)\((?P<defs>(?:[^)(]+|\((?:[^)(]+|\([^)(]*\))*\))*)\)'
 DATA_TYPES = {
   'String': 'string',
   'Int': 'int32',
   'Long': 'int64',
+  'Double': 'double',
   'Boolean': 'bool',
   'Float': 'float',
   'Char': 'string',
   'ByteArray': 'bytes',
+  'Map<String, String>': 'StringMap',
+  'LocalDate': 'string',
+  'TrackDate': 'string',
 }
 
 sys.path.append(str(SCHEMA_PATH))
@@ -150,6 +154,11 @@ def proto_gen(file: str = '', fork: str = args.fork) -> None:
     'message PreferenceValue {',
     '  required string type = 1;',
     '  required bytes truevalue = 2;',
+    '}',
+    '',
+    'message StringMap {',
+    '  required string key = 1;',
+    '  required string value = 2;',
     '}',
     '',
   ]

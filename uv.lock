@@ -240,7 +240,7 @@ wheels = [
 
 [[package]]
 name = "tachibk-converter"
-version = "0.4"
+version = "0.5"
 source = { editable = "." }
 dependencies = [
     { name = "protobuf" },
